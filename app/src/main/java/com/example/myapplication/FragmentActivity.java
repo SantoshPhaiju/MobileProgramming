@@ -2,10 +2,16 @@
 package com.example.myapplication;
 
 import android.os.Bundle;
+import android.util.Log;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
@@ -62,5 +68,57 @@ public class FragmentActivity extends AppCompatActivity {
                 transaction.commit();
             }
         });
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        MenuInflater inflater = getMenuInflater();
+        inflater.inflate(R.menu.my_menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+
+        int id = item.getItemId();
+
+        if (id == R.id.item1) {
+            Toast.makeText(
+                    FragmentActivity.this,
+                    "Hey mister!",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            Log.d("Menu", "Settings");
+
+        } else if (id == R.id.item2) {
+
+            Toast.makeText(
+                    FragmentActivity.this,
+                    "Hey mister 2!",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            Log.d("Menu", "Theme");
+        } else if (id == R.id.item3) {
+
+            Toast.makeText(
+                    FragmentActivity.this,
+                    "Hey mister 3!",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            Log.d("Menu", "item 3 hehehe");
+        } else {
+            Toast.makeText(
+                    FragmentActivity.this,
+                    "Hey mister 4!",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            Log.d("Menu", "item 4 hehehe");
+        }
+
+        return super.onOptionsItemSelected(item);
     }
 }
