@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:layout_marginTop="20dp"
     tools:context=".FragmentActivity">
 
     <LinearLayout
@@ -29,6 +30,16 @@
 
     </LinearLayout>
 
+    <Button
+        android:id="@+id/contextBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="context menu" />
+    <Button
+        android:id="@+id/popupBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="popup menu" />
     <fragment
         android:name="com.example.myapplication.FirstFragment"
         android:id="@+id/fragment_first"
@@ -41,5 +52,6 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_weight="1" />
+
 
 </LinearLayout>
